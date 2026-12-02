@@ -2,7 +2,7 @@
    첫 화면(작업 탭이 없을 때)에는 페이지 안에, 상단 [템플릿 찾기] 버튼에서는 전체 화면 창으로 열립니다. */
 (()=>{
 'use strict';
-const VERSION='v2.2.1';
+const VERSION='v2.3.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\s·\-_/()]/g,'');
@@ -37,7 +37,7 @@ const BLOCK_ROWS=[
 ].filter(([c])=>templates.some(t=>t.category===c));
 const SUGGEST=['G형 상자','투명창','싸바리','메인 배너','구분 배너','무료배송','사이즈표','포토리뷰','선물세트'];
 const isBlock=t=>t?.kind==='block';
-const createLabel=t=>isBlock(t)?'이 블록 추가하기':'이 템플릿으로 만들기';
+const createLabel=t=>isBlock(t)?(createMode==='swap'?'이 블록으로 교체':'이 블록 추가하기'):'이 템플릿으로 만들기';
 
 /* ---------- 미리보기 이미지 렌더링 (실제 편집 블록을 그대로 그림) ---------- */
 const cache=new Map();let queue=Promise.resolve();
@@ -61,7 +61,7 @@ function renderTemplate(t){
 let createMode='new';
 function createFrom(tid,mode=createMode){
  const t=templates.find(x=>x.id===tid);if(!t)return;
- if(isBlock(t))return addBlockTemplate(t);
+ if(isBlock(t))return createMode==='swap'?swapBlockTemplate(t):addBlockTemplate(t);
  const blocks=t.build();const title=t.title.replace(/\s*·\s*/,' ').slice(0,24);
  if(mode==='replace'&&typeof currentTab==='function'&&currentTab()){
   const target=currentTab();
@@ -85,9 +85,25 @@ function createFrom(tid,mode=createMode){
  toast?.(`“${t.title}” 템플릿으로 상세페이지를 만들었습니다. 회색 사진 자리는 더블클릭해 교체하세요.`,'success');
 }
 
+/* 블록 교체: 선택한 블록 자리를 다른 블록 템플릿으로 바꿉니다 (Ctrl+Z 로 되돌리기) */
+let swapTarget=null;
+const tagBlocks=(t,blocks)=>blocks.map(b=>Object.assign(b,{df203Tpl:t.id,df203Cat:t.category}));
+function swapBlockTemplate(t,targetId=swapTarget){
+ const idx=state.blocks?.findIndex(b=>b.id===targetId);
+ if(idx==null||idx<0){toast?.('교체할 블록을 찾지 못했습니다. 블록을 다시 선택해 주세요.','error');return}
+ const blocks=tagBlocks(t,t.build().filter(Boolean));if(!blocks.length)return;
+ const old=state.blocks[idx];
+ window.DetailFlowHistory?.begin('swap');
+ state.blocks.splice(idx,1,...blocks);state.selected=blocks[0].id;
+ if(typeof syncCurrentTab==='function')syncCurrentTab();
+ closePreview();closeModal();
+ if(typeof switchMode==='function'&&state.mode!=='editor')switchMode('editor');
+ render();window.DetailFlowHistory?.commit();
+ toast?.(`“${old.name||'블록'}” → “${t.title}” 으로 교체했습니다. Ctrl+Z 로 되돌릴 수 있습니다.`,'success');
+}
 /* 블록 템플릿: 지금 편집 중인 상세페이지 탭에 추가 (없으면 새 탭) */
 function addBlockTemplate(t){
- const blocks=t.build().filter(Boolean);if(!blocks.length)return;
+ const blocks=tagBlocks(t,t.build().filter(Boolean));if(!blocks.length)return;
  const tab=typeof currentTab==='function'?currentTab():null;
  const canInsert=tab&&tab.type==='detail'&&!$('editorView')?.classList.contains('is-welcome');
  if(canInsert){
@@ -124,7 +140,7 @@ function mountHub(host,{embedded=false}={}){
      <button type="button" class="df202-clear" aria-label="검색어 지우기" hidden>×</button>
    </div>
    <div class="df202-chips" role="group" aria-label="카테고리 바로가기">
-     ${CATS.map(c=>`<button type="button" class="df202-chip" data-cat="${esc(c.name)}"><span class="df202-chip-ico">${c.icon}</span>${esc(c.name)}<small>${templates.filter(t=>t.category===c.name).length}</small></button>`).join('')}
+     ${CATS.map(c=>`<button type="button" class="df202-chip" data-cat="${esc(c.name)}"${c.block?' data-block="1"':''}><span class="df202-chip-ico">${c.icon}</span>${esc(c.name)}<small>${templates.filter(t=>t.category===c.name).length}</small></button>`).join('')}
    </div>
    <div class="df202-suggest">추천 검색어 ${SUGGEST.map(s=>`<button type="button" data-q="${esc(s)}">#${esc(s)}</button>`).join('')}</div>
  </section>
@@ -174,7 +190,7 @@ function mountHub(host,{embedded=false}={}){
   if(card&&!e.target.closest('button'))openPreview(card.dataset.id);
  });
  root.querySelector('.df202-blank-btn')?.addEventListener('click',()=>{if(typeof toggleWelcomeChooser==='function')toggleWelcomeChooser(true);$('welcomeChooser')?.scrollIntoView({behavior:'smooth',block:'center'})});
- const api={root,focus:()=>q.focus(),reset(){st.cat='';st.q='';q.value='';apply()}};
+ const api={root,focus:()=>q.focus(),reset(){st.cat='';st.q='';q.value='';apply()},setCat(c){st.cat=c||'';st.q='';q.value='';apply()}};
  hubs.add(api);apply();return api;
 }
 function cardHtml(t,ranked){
@@ -239,7 +255,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- 전체 화면 창 (상단 버튼 / 새 상세페이지 만들기) ---------- */
 let modal=null,modalHub=null;
 function openModal(opts={}){
- createMode=opts.mode==='replace'?'replace':'new';
+ createMode=opts.mode==='replace'?'replace':opts.mode==='swap'?'swap':'new';swapTarget=createMode==='swap'?opts.target:null;
  if(!modal){
   modal=document.createElement('div');modal.className='df202-modal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','템플릿 찾기');
   modal.innerHTML=`<div class="df202-modal-bar"><img class="df202-modal-logo" src="assets/on-the-palette-logo.png" alt="on the palette"><strong>메인 · 템플릿 찾기</strong><span class="df202-modal-mode"></span><button type="button" class="df202-modal-close">← 작업 화면으로</button></div><div class="df202-modal-body"></div>`;
@@ -247,11 +263,14 @@ function openModal(opts={}){
   modal.querySelector('.df202-modal-close').onclick=closeModal;
   modalHub=mountHub(modal.querySelector('.df202-modal-body'));
  }
- modal.querySelector('.df202-modal-mode').textContent=createMode==='replace'?'선택한 템플릿이 현재 작업 탭에 적용됩니다':'선택한 템플릿으로 새 작업 탭이 만들어집니다';
+ modal.classList.toggle('is-swap',createMode==='swap');
+ modal.querySelector('.df202-modal-mode').textContent=createMode==='swap'?'⇄ 블록 교체 · 고른 블록이 선택한 블록 자리에 들어갑니다':createMode==='replace'?'선택한 템플릿이 현재 작업 탭에 적용됩니다':'선택한 템플릿으로 새 작업 탭이 만들어집니다';
+ modal.querySelectorAll('.df202-card.is-block [data-df202-act=create]').forEach(b=>b.textContent=createLabel({kind:'block'}));
+ if(createMode==='swap')modalHub.setCat(opts.cat||'');else if(opts.home)modalHub.reset();
  modal.hidden=false;document.body.classList.add('df202-lock');
  setTimeout(()=>modalHub.focus(),30);
 }
-function closeModal(){if(!modal)return;modal.hidden=true;document.body.classList.remove('df202-lock');createMode='new'}
+function closeModal(){if(!modal)return;modal.hidden=true;document.body.classList.remove('df202-lock');createMode='new';swapTarget=null;modal.classList.remove('is-swap');modal.querySelectorAll('.df202-card.is-block [data-df202-act=create]').forEach(b=>b.textContent='이 블록 추가하기')}
 
 /* ---------- 연결: 첫 화면 · 상단 버튼 · 새 상세페이지 흐름 ---------- */
 const welcome=$('welcomeScreen');
@@ -323,6 +342,41 @@ if(galleryTile){
   t.onclick=()=>addSizeSection(key);galleryTile.after(t);
  });
 }
+
+/* ---------- 속성 패널: 블록 교체 (같은 종류의 다른 디자인으로 바로 바꾸기) ---------- */
+const CAT_RULES=[[/메인 배너|메인 비주얼/,'메인 배너'],[/구분 배너/,'구분 배너'],[/배송/,'배송 배너'],[/사이즈/,'사이즈표'],[/리뷰|후기/,'리뷰']];
+function blockCategory(b){
+ if(b?.df203Cat)return b.df203Cat;
+ const name=String(b?.name||'');for(const [re,cat] of CAT_RULES)if(re.test(name))return cat;
+ return '';
+}
+function swapPanelHtml(b,cat){
+ const alts=cat?templates.filter(t=>isBlock(t)&&t.category===cat&&t.id!==b.df203Tpl):[];
+ return `<div class="df204-swap">
+  <div class="df204-swap-head"><strong>⇄ 블록 교체</strong><small>${cat?`${esc(cat)} · 다른 디자인을 누르면 바로 바뀝니다`:'블록 템플릿으로 이 자리를 바꿀 수 있습니다'}</small></div>
+  ${alts.length?`<div class="df204-swap-list">${alts.map(t=>`<button type="button" class="df204-swap-item" data-swap-id="${esc(t.id)}" title="${esc(t.title)}"><span class="df204-swap-thumb"></span><em>${esc(t.title)}</em></button>`).join('')}</div>`:''}
+  <button type="button" class="df204-swap-more">${cat?'다른 종류 블록에서 고르기 →':'블록 템플릿에서 고르기 →'}</button>
+ </div>`;
+}
+const prevProps2=window.renderProps;
+window.renderProps=function(...args){
+ const res=prevProps2.apply(this,args);
+ try{
+  const panel=$('propertyPanel'),b=state.blocks?.find(x=>x.id===state.selected);
+  if(!panel||!b||b.type==='spacer'||state.mode!=='editor'||currentTab?.()?.type!=='detail')return res;
+  panel.querySelector('.df204-swap')?.remove();
+  const cat=blockCategory(b);
+  const wrap=document.createElement('div');wrap.innerHTML=swapPanelHtml(b,cat);const el=wrap.firstElementChild;
+  panel.prepend(el);
+  el.querySelectorAll('[data-swap-id]').forEach(async btn=>{
+   const t=templates.find(x=>x.id===btn.dataset.swapId);
+   btn.onclick=()=>swapBlockTemplate(t,b.id);
+   try{const r=await renderTemplate(t);btn.querySelector('.df204-swap-thumb').style.backgroundImage=`url("${r.thumb}")`;btn.style.setProperty('--ar',String(860/r.height))}catch{}
+  });
+  el.querySelector('.df204-swap-more').onclick=()=>openModal({mode:'swap',target:b.id,cat});
+ }catch(e){console.warn('블록 교체 패널',e)}
+ return res;
+};
 
 /* ---------- 버전 표시 ---------- */
 document.title=`DetailFlow ${VERSION} | on the palette 상세페이지 매니저`;
