@@ -1,0 +1,24 @@
+/* v1.6.13 – compact layer reorder and spreadsheet cell photos */
+.df1613-layer-tip{font-size:11px;color:#61788e;margin:0 0 7px;line-height:1.5}
+.df68-layer-list button[data-df68-select]{cursor:grab;min-height:36px;gap:7px;user-select:none;touch-action:pan-y}
+.df68-layer-list button[data-df68-select]:active{cursor:grabbing}
+.df1613-layer-grip{font-size:17px;flex:none;color:#6695aa;line-height:1}
+.df1613-layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;text-align:left}
+.df68-layer-list button.df1613-dragging{opacity:.48}
+.df68-layer-list button.df1613-drop-before{box-shadow:0 -3px 0 #218dd1!important}
+.df68-layer-list button.df1613-drop-after{box-shadow:0 3px 0 #218dd1!important}
+.df68-layer-list button small{margin-left:0!important;white-space:nowrap}
+.df1613-photo-tools{border:1px solid #bbd9e9;background:#f4f9fc;border-radius:10px;padding:10px;display:grid;gap:8px;margin:8px 0}
+.df1613-photo-tools strong{font-size:12px;color:#235473}
+.df1613-photo-tools p{margin:0;color:#637c90;font-size:10px;line-height:1.4}
+.df1613-photo-tools .df1613-cell-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.df1613-photo-tools button{cursor:pointer;border:1px solid #b8d6e8;color:#275c7c;background:#fff;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:650}
+.df1613-photo-tools button:first-child{background:#e5f3fc}
+.df1613-photo-tools button:disabled{opacity:.4;cursor:not-allowed}
+.df1613-photo-tools .df1613-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.df1613-photo-tools label{font-size:11px;color:#385973;display:grid;gap:4px;min-width:0}
+.df1613-photo-tools select,.df1613-photo-tools input[type=number]{width:100%;min-width:0;border:1px solid #c2d5e4;border-radius:6px;padding:6px;background:white}
+.df1613-table-photo-btn{display:inline-flex!important;align-items:center;justify-content:center;border:1px solid #b1cfe2!important;border-radius:5px!important;background:#eff9ff!important;color:#2577a5!important;font-size:11px!important;padding:2px 5px!important;margin:3px 1px 1px!important;cursor:pointer;max-width:100%}
+.df1613-table-photo-btn.has-photo{background:#d7f5e9!important;color:#11634c!important;border-color:#86d3b3!important}
+.df1613-table-cell-thumb{width:25px;height:21px;object-fit:cover;vertical-align:middle;border-radius:3px;margin-right:4px}
+.df-table-cell-photo{position:absolute;inset:0;display:block;cursor:pointer;background:transparent}

@@ -1,0 +1,94 @@
+/* v1.6.12 — middle canvas begins under the main header, with no dead ribbon. */
+body[data-df166-mode="editor"] .subbar.df166-subbar{
+  display:none!important;
+}
+/* The breadcrumb and help live in the left sidebar, not above the canvas. */
+#editorView .left-pane>.df1612-sidebar-crumb{
+  position:sticky;top:0;z-index:21;
+  flex:0 0 26px;height:26px;min-height:26px;
+  display:flex;align-items:center;gap:3px;
+  width:100%;padding:0 8px;margin:0;
+  border-bottom:1px solid #e1e9f1;
+  background:#fff;color:#698197;
+  font-size:9px;white-space:nowrap;overflow:visible;
+}
+#editorView .df1612-sidebar-crumb>span{margin:0 2px}
+#editorView .df1612-sidebar-crumb>strong{font-size:9px;max-width:65px;overflow:hidden;text-overflow:ellipsis}
+#editorView .df1612-sidebar-crumb>.df1612-inline-help{
+  display:flex;position:relative;align-items:center;gap:3px;
+  min-width:0;margin-left:3px;white-space:nowrap;
+}
+#editorView .df1612-inline-help h2{
+  font-size:9px!important;font-weight:700;color:#526e85;white-space:nowrap;
+}
+#editorView .df1612-inline-help>.df95-preview-help{
+  width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center;
+  padding:0;border:1px solid #bdd5e7;border-radius:50%;
+  background:#f4f9ff;color:#4c789b;font-size:10px;font-weight:800;
+}
+#editorView .df1612-inline-help>p{
+  display:none;position:absolute;z-index:100;top:calc(100% + 10px);
+  left:-125px;min-width:275px;max-width:min(425px,90vw);
+  padding:9px 11px;background:#fff;border:1px solid #c5d9eb;
+  border-radius:7px;box-shadow:0 6px 20px #153a522b;
+  white-space:normal;font-size:11px;line-height:1.5;color:#496b87;
+}
+#editorView .df1612-inline-help.df95-help-open>p{display:block}
+/* Original zoom elements and IDs are preserved; only their position changes. */
+#editorView .right-pane>.df1612-sidebar-zoom{
+  position:relative;z-index:21;flex:0 0 26px;
+  display:flex!important;align-items:center;justify-content:flex-end;
+  height:26px!important;min-height:26px!important;max-height:26px!important;
+  width:100%;min-width:0;margin:0;padding:1px 6px!important;
+  border:0;border-bottom:1px solid #e1e9f1;background:#fff;
+  box-shadow:none;flex-wrap:nowrap!important;
+}
+#editorView .right-pane>.df1612-sidebar-zoom>.df95-toolbar-title{display:none!important}
+#editorView .df1612-sidebar-zoom>.toolbar-right{
+  display:flex;align-items:center;justify-content:flex-end;
+  flex:1 1 auto;min-width:0;max-width:100%;gap:0;margin:0;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom{
+  width:100%;min-width:0;max-width:365px;height:24px;
+  display:flex;align-items:center;gap:4px;padding:0;
+  border:none;background:transparent;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom>button{
+  flex:0 0 auto;width:22px;height:22px;min-height:22px;
+  border:1px solid #cbddec;border-radius:4px;
+  padding:0;background:#fff;color:#28649a;font-size:12px;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom>input[type="range"]{
+  flex:1 1 55px;width:55px;min-width:22px;max-width:none;
+  padding:0;accent-color:#287dcc;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom>output{
+  flex:0 0 35px;width:35px;min-width:35px;text-align:right;
+  font-size:10px;font-weight:800;color:#255a84;font-variant-numeric:tabular-nums;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom>#previewZoomReset{
+  width:36px;font-size:9px;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom>#df169ZoomFit{
+  width:37px;height:22px;min-width:37px;padding:0 3px;
+  border:1px solid #b6cfe3;border-radius:5px;
+  font-size:10px;font-weight:750;
+}
+#editorView .df1612-sidebar-zoom .df82-preview-zoom>#df169ZoomFit.active{
+  background:#dcedff;color:#145c9c;border-color:#70ace1;
+}
+/* No horizontal reserved row in the middle: the rulers and pasteboard start
+   directly under the 46px main bar and still span both panel boundaries. */
+#editorView:not(.poster-editor-mode) .center-pane>.preview-scroll{
+  padding-top:0!important;
+}
+@media(max-width:1120px){
+  #editorView .df1612-sidebar-crumb>.df1612-inline-help h2{font-size:8px!important}
+  #editorView .df1612-sidebar-crumb>strong{max-width:47px}
+  #editorView .df1612-sidebar-crumb{padding:0 5px;gap:2px}
+  #editorView .right-pane>.df1612-sidebar-zoom{padding:1px 4px!important}
+  #editorView .df1612-sidebar-zoom .df82-preview-zoom{gap:2px}
+}
+
+/* Keep the content heading beneath the new sticky breadcrumb when the sidebar scrolls. */
+#editorView .left-pane>.pane-top.df167-left-pane-head{top:26px!important;}

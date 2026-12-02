@@ -1,0 +1,74 @@
+/* DetailFlow v1.6.5.96 — final composer: workspace-first layout. */
+/* Keep the full selection/zoom/export tools, but eliminate the large unused hero. */
+#finalView.df96-final-compact{
+  display:flex;flex-direction:column;
+  height:calc(100dvh - 122px); min-height:500px;
+  padding:8px 12px 8px; overflow:hidden;
+}
+#finalView.df96-final-compact .final-grid{
+  display:grid;grid-template-columns:clamp(255px,21vw,335px) minmax(0,1fr);
+  gap:10px;flex:1;min-height:0;align-items:stretch;
+}
+#finalView.df96-final-compact .final-select{
+  min-width:0;height:100%;max-height:none;position:static;
+  padding:13px 12px;overflow-y:auto;overscroll-behavior:contain;
+}
+#finalView.df96-final-compact .final-select>.section-row{margin:0 0 4px}
+#finalView.df96-final-compact .final-selections{margin:10px 0;gap:8px}
+#finalView.df96-final-compact .final-tab-label{padding:8px 10px}
+#finalView.df96-final-compact .final-block-label{padding:5px 4px}
+#finalView.df96-final-compact .final-preview-panel{
+  display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;border-radius:9px;
+}
+#finalView.df96-final-compact .final-preview-header{
+  flex:0 0 auto;min-height:48px;padding:6px 12px;display:flex;
+  flex-wrap:nowrap;align-items:center;gap:10px;
+}
+#finalView.df96-final-compact .final-preview-title{min-width:117px;flex:0 0 auto;gap:1px}
+#finalView.df96-final-compact .final-preview-title h2{font-size:13px;letter-spacing:-.3px;white-space:nowrap}
+#finalView.df96-final-compact .final-preview-title .subtle{font-size:10px;white-space:nowrap}
+#finalView.df96-final-compact .final-zoom-controls{
+  flex:1 1 auto;min-width:0;gap:5px;justify-content:flex-end;
+}
+#finalView.df96-final-compact .final-zoom-controls button{height:29px;min-width:29px;flex-shrink:0;font-size:12px}
+#finalView.df96-final-compact .final-zoom-controls input[type=range]{width:clamp(55px,7.5vw,135px);flex:1 1 75px;min-width:55px;max-width:135px}
+#finalView.df96-final-compact .final-zoom-controls output{font-size:11px;min-width:36px}
+#finalView.df96-final-compact .final-zoom-controls #finalZoomReset{padding:0 6px;font-size:10px}
+#finalView.df96-final-compact .final-zoom-controls #finalToggleInfo{padding:0 7px;font-size:10px}
+#finalView.df96-final-compact .final-actions{flex:0 0 auto;gap:5px;margin-left:2px}
+#finalView.df96-final-compact .final-actions .btn{height:30px;padding:0 10px;font-size:11px;border-radius:6px}
+#finalView.df96-final-compact .final-preview-scroll{
+  flex:1 1 auto;height:auto;min-height:0;min-width:0;
+  overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  padding:3px 10px 14px;
+}
+#finalView.df96-final-compact .final-zoom-stage .final-section-title{
+  margin:3px 0 4px;padding:4px 6px;line-height:1.25;border-radius:4px;
+  font-size:10px;min-height:0;
+}
+#finalView.df96-final-compact .final-preview-scroll>.subtle{margin-top:4px}
+@media(max-width:1370px){
+ #finalView.df96-final-compact .final-grid{grid-template-columns:270px minmax(0,1fr)}
+ #finalView.df96-final-compact .final-preview-header{gap:7px;padding:6px 9px}
+ #finalView.df96-final-compact .final-preview-title{min-width:110px}
+ #finalView.df96-final-compact .final-zoom-controls{gap:3px}
+ #finalView.df96-final-compact .final-actions .btn{padding:0 7px}
+}
+@media(max-width:1110px){
+ #finalView.df96-final-compact{height:auto;min-height:calc(100dvh - 122px);overflow:visible;padding:8px}
+ #finalView.df96-final-compact .final-grid{grid-template-columns:240px minmax(0,1fr);align-items:start}
+ #finalView.df96-final-compact .final-select{height:calc(100dvh - 140px);max-height:780px;position:sticky;top:8px}
+ #finalView.df96-final-compact .final-preview-panel{height:calc(100dvh - 140px);min-height:460px}
+ #finalView.df96-final-compact .final-preview-header{flex-wrap:wrap;row-gap:4px}
+ #finalView.df96-final-compact .final-preview-title{flex:1 1 140px}
+ #finalView.df96-final-compact .final-zoom-controls{order:3;flex:1 0 100%;justify-content:center}
+ #finalView.df96-final-compact .final-actions{margin-left:auto}
+}
+@media(max-width:720px){
+ #finalView.df96-final-compact{min-height:0}
+ #finalView.df96-final-compact .final-grid{display:flex;flex-direction:column;gap:8px}
+ #finalView.df96-final-compact .final-select{position:static;height:auto;max-height:185px;overflow-y:auto;width:100%}
+ #finalView.df96-final-compact .final-preview-panel{height:calc(100dvh - 255px);min-height:360px;width:100%}
+ #finalView.df96-final-compact .final-preview-scroll{padding:3px 4px 12px}
+ #finalView.df96-final-compact .final-zoom-controls #finalToggleInfo{white-space:nowrap}
+}

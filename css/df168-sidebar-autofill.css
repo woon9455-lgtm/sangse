@@ -1,0 +1,32 @@
+/* DetailFlow v1.6.8 — make the sidebar use the space freed by hiding the help panel. */
+/* Existing drag-to-resize controls remain available. New sessions use auto fill. */
+#editorView .left-pane { min-height:0; height:100%; }
+#editorView .left-pane .left-module[data-left-module="add"]:not(.is-collapsed):not(.df168-user-sized) {
+  flex:1 0 auto;
+  min-height:0;
+}
+#editorView .left-pane .left-module[data-left-module="add"]:not(.is-collapsed):not(.df168-user-sized) > [data-module-body="add"] {
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+}
+/* When Add is collapsed, let the content list claim the freed area instead. */
+#editorView .left-pane:has([data-left-module="add"].is-collapsed) .left-module[data-left-module="blocks"]:not(.is-collapsed) {
+  flex:1 0 auto;
+  min-height:0;
+}
+#editorView .left-pane:has([data-left-module="add"].is-collapsed) .left-module[data-left-module="blocks"]:not(.is-collapsed) > [data-module-body="blocks"] {
+  flex:1 1 auto;
+  min-height:0;
+}
+/* If both blocks and Add are collapsed, the optional templates module can expand. */
+#editorView .left-pane:has([data-left-module="add"].is-collapsed):has([data-left-module="blocks"].is-collapsed) .left-module[data-left-module="templates"]:not(.is-collapsed) {
+  flex:1 0 auto;
+  min-height:0;
+}
+#editorView .left-pane:has([data-left-module="add"].is-collapsed):has([data-left-module="blocks"].is-collapsed) .left-module[data-left-module="templates"]:not(.is-collapsed) > [data-module-body="templates"] {
+  flex:1 1 auto;
+  min-height:0;
+}
+/* Prevent a blank footer region from being created by leftover spacing. */
+#editorView .left-pane > .hint { display:none!important; }

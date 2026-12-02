@@ -1,0 +1,23 @@
+.df1614-crop-mask{position:fixed;inset:0;background:#101e2caa;display:flex;align-items:center;justify-content:center;z-index:120000;padding:12px;box-sizing:border-box}
+.df1614-crop-panel{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:white;border:1px solid #a7c5df;border-radius:13px;box-shadow:0 15px 65px #0b243966;display:grid;gap:9px;padding:15px;color:#263f52}
+.df1614-crop-panel header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.df1614-crop-panel header strong{font-size:16px}
+.df1614-crop-panel button{font-family:inherit;border-radius:7px;border:1px solid #b6d2e4;background:white;cursor:pointer;padding:7px 10px;color:#2a5777;font-size:12px}
+.df1614-crop-panel header button{font-size:18px;line-height:1}
+.df1614-crop-panel p{margin:0;font-size:11px;color:#6f879a;line-height:1.5}
+.df1614-crop-modes{display:flex;gap:6px}
+.df1614-crop-modes button.active{background:#d6efff;border-color:#55a6dd;color:#125c99;font-weight:700}
+.df1614-crop-stage{background:#eef3f7;border-radius:9px;min-height:160px;max-height:260px;overflow:auto;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+.df1614-crop-cell{position:relative;flex:none;background:#fff;border:1px dashed #9cb4c6;overflow:hidden}
+.df1614-crop-frame{position:absolute;border:2px solid #0285cb;box-sizing:border-box;overflow:hidden;cursor:grab;touch-action:none;background:#eef2f5}
+.df1614-crop-frame.dragging{cursor:grabbing}
+.df1614-crop-frame img{position:absolute;max-width:none!important;max-height:none!important;pointer-events:none;user-select:none}
+.df1614-crop-resize{position:absolute;right:0;bottom:0;z-index:2;color:#fff;background:#0285cb;border-radius:5px 0 0 0;padding:3px;font-size:16px;cursor:nwse-resize;line-height:1}
+.df1614-crop-caption{position:absolute;left:0;right:0;text-align:center;font-size:12px;color:#61768b;white-space:pre-wrap}
+.df1614-crop-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.df1614-crop-fields label,.df1614-crop-zoom{font-size:11px;display:grid;gap:4px;min-width:0;color:#3f6580}
+.df1614-crop-fields input,.df1614-crop-fields select{border:1px solid #c6d7e4;padding:7px;border-radius:6px;font:inherit;width:100%;box-sizing:border-box;min-width:0;background:#fff}
+.df1614-crop-zoom{display:grid;grid-template-columns:75px 1fr 45px;align-items:center;gap:7px}
+.df1614-crop-panel footer{display:flex;align-items:center;gap:7px;border-top:1px solid #e6eef4;padding-top:10px}
+.df1614-crop-panel footer span{flex:1}
+.df1614-crop-panel button.primary{background:#1676bc;border-color:#1676bc;color:#fff;font-weight:700}

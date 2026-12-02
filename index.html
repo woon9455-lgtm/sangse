@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="application-name" content="DetailFlow v2.1.0"/>
+<title>DetailFlow v2.1.0 | on the palette 상세페이지 매니저</title>
+<link rel="stylesheet" href="css/styles.css"/>
+<link rel="stylesheet" href="css/myshop.css"/><link rel="stylesheet" href="css/font-library.css"/><link rel="stylesheet" href="css/myshop-newtab.css"/><link rel="stylesheet" href="css/design-canvas.css"/><link rel="stylesheet" href="css/block-background.css"/><link rel="stylesheet" href="css/table-merge.css"/><link rel="stylesheet" href="css/df95-compact-ui.css"/><link rel="stylesheet" href="css/df96-final-compact.css"/><link rel="stylesheet" href="css/df166-layout.css"/><link rel="stylesheet" href="css/df167-max-workspace.css"/><link rel="stylesheet" href="css/df168-sidebar-autofill.css"/><link rel="stylesheet" href="css/df169-full-viewport.css"/><link rel="stylesheet" href="css/df1610-property-compact.css"/><link rel="stylesheet" href="css/df1612-edge-canvas.css"/><link rel="stylesheet" href="css/df1613-layer-table.css"/><link rel="stylesheet" href="css/df1614-projects.css"/><link rel="stylesheet" href="css/df1614-table-crop.css"/><link rel="stylesheet" href="css/df200-upgrade.css"/><link rel="stylesheet" href="css/df202-template-hub.css"/>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button type="button" id="logoHome" class="brand brand-home-button" aria-label="첫 번째 작업 탭으로 이동" title="첫 번째 작업 탭으로 이동"><img class="brand-logo" src="assets/on-the-palette-logo.png" alt="on the palette" width="184" height="68"></button>
+    <nav class="top-tabs df95-tabs" aria-label="작업 모드">
+      <div id="dynamicTabList" class="dynamic-tab-list df95-current-tab"></div>
+      <button type="button" id="df95TabMenuToggle" class="df95-tab-menu-toggle" aria-expanded="false" aria-controls="df95TabMenu" title="작업 탭 목록 보기">작업 탭 <span id="df95TabCount">0</span> ▾</button>
+      <div id="df95TabMenu" class="df95-tab-menu hidden" role="region" aria-label="작업 탭 목록">
+        <div class="df95-menu-head"><strong>작업 탭</strong><small>선택 · 이름 변경 · 삭제 · 드래그 순서 변경</small></div>
+        <div id="df95TabMenuItems" class="df95-menu-items"></div>
+        <button type="button" id="df95AddTab" class="df95-add-tab">＋ 새 작업 탭</button>
+      </div>
+      <button id="tabBulk" class="tab" data-mode="bulk">엑셀 대량 생성</button><button id="tabFinal" class="tab" data-mode="final">▦ 최종 모아보기</button>
+    </nav>
+    <div class="header-actions"><button class="btn muted" id="btnSample">예시 갤러리</button><button class="btn muted" id="btnOpen">프로젝트 열기</button><button class="btn muted" id="btnSave">프로젝트 저장</button><button class="btn primary" id="btnExport"><span class="ico">⇩</span> JPG 내보내기</button></div>
+  </header>
+  <section class="subbar df166-subbar"><div class="crumb">워크스페이스 <span>›</span> <strong id="crumbName">새 상품</strong></div><span class="subbar-status" id="statusText">모든 작업은 내 컴퓨터에서 처리됩니다.</span></section>
+  <main id="editorView" class="workspace is-welcome">
+    <section id="welcomeScreen" class="welcome-screen" aria-label="첫 작업 시작">
+      <button id="btnWelcomeCreate" type="button" class="btn primary welcome-create-btn">＋ 새 작업 탭 만들기</button>
+      <div id="welcomeChooser" class="welcome-chooser hidden">
+        <h2>새 작업 탭 만들기</h2>
+        <p class="welcome-subtitle">작업할 내용을 선택해 주세요.</p>
+        <div class="tab-type-grid" role="group" aria-label="새 작업 탭 유형">
+          <button type="button" data-welcome-type="detail" class="tab-type-choice selected"><b>▧ 상세페이지</b><small>이미지 · 규격표</small></button>
+          <button type="button" data-welcome-type="bannerInfo" class="tab-type-choice"><b>★ 샵 이벤트 정보</b><small>배송 · 이벤트 정보</small></button>
+          <button type="button" data-welcome-type="poster" class="tab-type-choice"><b>▣ 썸네일</b><small>정사각 1000×1000 JPG</small></button>
+          <button type="button" data-welcome-type="notice" class="tab-type-choice"><b>▤ 상품정보고시</b><small>식품 목록 · 검색 · JPG</small></button>
+              <button type="button" data-welcome-type="cutout" class="tab-type-choice"><b>✂ 누끼 만들기</b><small>배경 제거 · 투명 PNG</small></button>
+              <button type="button" data-welcome-type="myshop" class="tab-type-choice"><b>✦ MY샵 꾸미기</b><small>샵 가이드 · 상품 링크 · G형 상자</small></button>
+              <button type="button" data-welcome-type="guide" class="tab-type-choice"><b>☷ 가이드 페이지</b><small>안내문 · 이용 방법</small></button>
+        </div>
+        <label class="field-label" for="welcomeTabTitle">탭 이름</label>
+        <input id="welcomeTabTitle" class="field" maxlength="24" value="새 상세페이지" />
+        <p id="welcomeTabHint" class="small-help">기존 상세 이미지, 자유형 규격표, 추가 사진으로 구성합니다.</p>
+        <div class="chooser-actions"><button id="welcomeCancel" type="button" class="btn muted">취소</button><button id="welcomeConfirm" type="button" class="btn primary">탭 생성</button></div>
+      </div>
+    </section>
+    <aside class="pane left-pane">
+      <div class="pane-top df167-left-pane-head"><div class="df167-block-heading"><div class="df167-version">DetailFlow v2.1.0</div><div class="df167-block-title-row"><h2>콘텐츠 블록</h2><span class="df167-output-width" title="이미지 출력 너비 · 우측 출력 옵션에서 변경 가능">출력 <strong id="widthDisplay">860px</strong></span></div></div><span class="count" id="blockCount">0</span></div>
+      <section class="left-module" data-left-module="tabs">
+        <button type="button" class="left-module-header" data-toggle-module="tabs" aria-expanded="true"><span>▣ 작업 탭 관리</span><span class="module-chevron">⌄</span></button>
+        <div class="left-module-body tab-create-area" data-module-body="tabs">
+          <button id="btnCreateTab" class="btn tab-create-btn">＋ 새 작업 탭 만들기</button>
+          <div id="tabTypeChooser" class="tab-type-chooser hidden">
+            <div class="chooser-title">어떤 용도의 탭인가요?</div>
+            <div class="tab-type-grid" role="group" aria-label="새 작업 탭 유형">
+              <button type="button" data-tab-type="detail" class="tab-type-choice selected"><b>▧ 상세페이지</b><small>이미지 · 규격표</small></button>
+              <button type="button" data-tab-type="bannerInfo" class="tab-type-choice"><b>★ 샵 이벤트 정보</b><small>배송 · 이벤트 정보</small></button>
+              <button type="button" data-tab-type="poster" class="tab-type-choice"><b>▣ 썸네일</b><small>정사각 1000×1000 JPG</small></button>
+              <button type="button" data-tab-type="notice" class="tab-type-choice"><b>▤ 상품정보고시</b><small>식품 목록 · 검색 · JPG</small></button>
+              <button type="button" data-tab-type="cutout" class="tab-type-choice"><b>✂ 누끼 만들기</b><small>배경 제거 · 투명 PNG</small></button>
+              <button type="button" data-tab-type="myshop" class="tab-type-choice"><b>✦ MY샵 꾸미기</b><small>샵 가이드 · 상품 링크 · G형 상자</small></button>
+              <button type="button" data-tab-type="guide" class="tab-type-choice"><b>☷ 가이드 페이지</b><small>안내문 · 이용 방법</small></button>
+            </div>
+            <label class="field-label" for="newTabTitle">탭 이름</label>
+            <input class="field" id="newTabTitle" maxlength="24" value="새 상세페이지" />
+            <p class="small-help" id="tabTypeHint">빈 상세페이지 탭에서 시작합니다.</p>
+            <div class="chooser-actions"><button id="cancelCreateTab" class="btn muted" type="button">취소</button><button id="confirmCreateTab" class="btn primary" type="button">탭 생성</button></div>
+          </div>
+          <div class="tab-create-actions"><button id="btnRenameTab">탭 이름 변경</button><button id="btnDeleteTab">탭 삭제</button></div>
+          <button id="btnExampleTab" class="tab-showcase-btn">🎁 샵 혜택·배송 안내 예시 탭 생성</button>
+          <small>작업 탭은 상단에서 드래그하여 순서를 변경합니다.</small>
+        </div>
+        <div class="module-resize-handle" data-resize-module="tabs" role="separator" tabindex="0" aria-label="작업 탭 관리 영역 높이 조절" aria-orientation="horizontal" title="위로 끝까지 드래그하면 최소 높이로 접힙니다 · 더블클릭하면 기본 높이"></div>
+      </section>
+      <section class="left-module" data-left-module="blocks">
+        <button type="button" class="left-module-header" data-toggle-module="blocks" aria-expanded="true"><span>☷ 콘텐츠 블록 목록</span><span class="module-heading-sub">드래그 순서 변경</span><span class="module-chevron">⌄</span></button>
+        <div id="blockList" class="block-list left-module-body" data-module-body="blocks"></div>
+        <div class="module-resize-handle" data-resize-module="blocks" role="separator" tabindex="0" aria-label="블록 목록 영역 높이 조절" aria-orientation="horizontal"></div>
+      </section>
+      <section class="left-module" data-left-module="add">
+        <button type="button" class="left-module-header" data-toggle-module="add" aria-expanded="true"><span>＋ 새 블록 추가</span><span class="module-chevron">⌄</span></button>
+        <div class="left-module-body add-section" data-module-body="add"><div class="add-grid"><button id="addImage" class="add-tile"><span>▧</span>이미지 추가</button><button id="addMeasure" class="add-tile measure-add-tile"><span>📏</span>사이즈 측정</button><button id="addTable" class="add-tile"><span>▦</span>표 만들기</button><button id="addText" class="add-tile"><span>≡</span>텍스트</button><button id="addGallery" class="add-tile"><span>▧</span>사진+규격표</button><button id="addSpacer" class="add-tile"><span>↕</span>여백 만들기</button><button id="addShape" class="add-tile"><span>⬡</span>도형 만들기</button><button id="addBanner" class="add-tile"><span>★</span>이벤트 배너</button></div></div>
+        <div class="module-resize-handle" data-resize-module="add" role="separator" tabindex="0" aria-label="새 블록 추가 영역 높이 조절" aria-orientation="horizontal"></div>
+      </section>
+      <section class="left-module is-collapsed" data-left-module="templates">
+        <button type="button" class="left-module-header" data-toggle-module="templates" aria-expanded="false"><span>★ 샵 이벤트 정보 예시</span><span class="module-chevron">⌄</span></button>
+        <div class="left-module-body template-launcher" data-module-body="templates"><p class="small-help">클릭하여 바로 추가 · 문구와 색상 수정 가능</p><div class="template-launcher-list">
+<button class="template-tile sand" data-add-banner-template="benefits"><span class="template-symbol">01 / 02 / 03</span><strong>쇼핑몰 특별 혜택</strong><small>번호 카드형</small></button>
+<button class="template-tile cloud" data-add-banner-template="shipping"><span class="template-symbol">🚚</span><strong>배송 안내</strong><small>배송 정책 안내형</small></button>
+<button class="template-tile blue" data-add-banner-template="exchange"><span class="template-symbol">↺</span><strong>교환·반품</strong><small>정책 카드형</small></button>
+<button class="template-tile peach" data-add-banner-template="coupon"><span class="template-symbol">%</span><strong>쿠폰·할인</strong><small>프로모션형</small></button>
+<button class="template-tile sage" data-add-banner-template="intro"><span class="template-symbol">✦</span><strong>우리 샵 소개</strong><small>브랜드 소개형</small></button>
+</div><p class="small-help">템플릿 내용은 샘플입니다. 실제 쇼핑몰 정책에 맞게 수정해 주세요.</p></div>
+        <div class="module-resize-handle" data-resize-module="templates" role="separator" tabindex="0" aria-label="배너 예시 영역 높이 조절" aria-orientation="horizontal"></div>
+      </section>
+      
+    </aside>
+    <button id="toggleLeftPane" class="left-toggle" aria-label="콘텐츠 블록 접기" title="콘텐츠 블록 접기 / 펼치기">‹</button>
+    <section class="pane center-pane"><div class="center-toolbar"><div class="df95-toolbar-title"><h2>상세페이지 미리보기</h2><button type="button" id="df95PreviewHelp" class="df95-preview-help" title="미리보기 사용법" aria-label="미리보기 사용법" aria-expanded="false">?</button><p id="df95PreviewHelpText" role="note">사진 끌어놓기 · 텍스트 상자 드래그/크기 조절 · 글자 더블클릭 편집</p></div><div class="toolbar-right"><div class="df82-preview-zoom" aria-label="상세페이지 미리보기 확대 축소"><button type="button" id="previewZoomOut" aria-label="미리보기 축소" title="Ctrl + -">−</button><input id="previewZoomSlider" type="range" min="0" max="100" step="5" value="50" title="왼쪽 50% · 가운데 100% · 오른쪽 200%" aria-label="미리보기 확대 축소, 가운데 100%"><button type="button" id="previewZoomIn" aria-label="미리보기 확대" title="Ctrl + +">＋</button><output id="previewZoomValue" for="previewZoomSlider">100%</output><button type="button" id="previewZoomReset" title="미리보기 기본 크기로 복원">100%</button><button type="button" id="df169ZoomFit" aria-pressed="false" title="작업 영역에 맞게 확대">맞춤</button></div></div></div>
+      <div class="preview-scroll" id="previewScroll" aria-label="이미지를 끌어다 놓을 수 있는 상세페이지 미리보기"><div class="drop-help" id="dropHelp">↕ 사진 놓기 · 블록 순서 바꾸기 · 클릭 후 Delete로 삭제</div><div id="previewStage" class="preview-stage"><div class="ruler-corner" title="눈금자에서 끌면 안내선이 생성됩니다">⊞</div><div class="ruler" id="previewTopRuler" title="아래로 드래그하여 수평 안내선 생성"><span>0</span><span id="rulerMid">430px</span><span id="rulerEnd">860px</span></div><div class="vertical-ruler" id="previewSideRuler" title="오른쪽으로 드래그하여 수직 안내선 생성"></div><div id="previewPaper" class="preview-paper"><div class="empty-state"><div class="empty-icon">▧</div><h3>아직 콘텐츠가 없습니다</h3><p>기존 상세페이지 이미지를 넣거나 예시를 불러와 시작하세요.</p><button class="btn primary" id="emptyAdd">첫 이미지 불러오기</button></div></div><div id="guideOverlay" class="guide-overlay" aria-label="눈금자 안내선"></div></div><div class="preview-footnote">하늘색 안내선을 끌어오거나 이동할 때 X/Y 좌표가 px로 표시됩니다. 다시 눈금자로 옮기면 삭제되며 JPG에는 표시되지 않습니다.</div></div>
+    </section>
+    <div class="pane-resizer" id="propertyResizeHandle" role="separator" tabindex="0" aria-label="속성 편집 창 너비 변경" aria-orientation="vertical" aria-valuemin="280" aria-valuemax="900" aria-valuenow="370" title="좌우로 드래그하면 속성 편집 창 너비가 바뀝니다. 더블클릭하면 기본 너비로 복원합니다."><span class="pane-resizer-grip">⋮</span></div>
+    <aside class="pane right-pane"><div class="pane-top"><div><div class="eyebrow">PROPERTIES</div><h2>속성 편집</h2></div><span class="resize-note">↔ 경계 드래그</span></div><section id="textSymbols" class="text-symbols" aria-label="문자 삽입 도구">
+  <div class="text-symbol-tool-buttons" role="group" aria-label="문자 종류 선택">
+    <button type="button" data-symbol-mode="emoji" class="text-symbol-tool-btn" aria-expanded="false" aria-controls="textSymbolPicker" title="이모티콘 넣기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/><path d="M8.5 9.5h.01M15.5 9.5h.01" stroke-width="2.7"/></svg>
+      <span>이모티콘</span>
+    </button>
+    <button type="button" data-symbol-mode="symbol" class="text-symbol-tool-btn" aria-expanded="false" aria-controls="textSymbolPicker" title="특수문자 넣기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M12 4v15M6.5 7.5C8 5.6 9.8 5 12 5s4 .6 5.5 2.5"/><path d="M6 11 3 16h6l-3-5Zm12 0-3 5h6l-3-5Z"/></svg>
+      <span>특수문자</span>
+    </button>
+  </div>
+  <div id="textSymbolPicker" class="text-symbol-picker hidden" role="region" aria-label="문자 선택 목록">
+    <div class="text-symbol-picker-head"><strong id="textSymbolPickerTitle">이모티콘</strong><button type="button" id="symbolDismiss" aria-label="닫기" title="닫기">×</button></div>
+    <div id="textSymbolItems" class="text-symbol-items"></div>
+  </div>
+</section>
+      <div id="propertyPanel" class="property-panel"><div class="property-empty">블록을 클릭하면 여기에 편집 도구가 표시됩니다.</div></div>
+      <details class="output-settings" id="outputSettings"><summary>출력 옵션 <span>필요할 때 펼치기 ▾</span></summary><div class="output-settings-body"><div class="output-name-settings"><strong>저장 파일명 설정 (선택)</strong><p class="small-help">기존 프로젝트의 상품명·코드는 유지됩니다. 파일명을 바꿀 때만 입력하세요.</p><label class="field-label" for="productName">상품명</label><input id="productName" class="field" placeholder="새 상품" value="새 상품"/><label class="field-label" for="productCode">관리 코드</label><input id="productCode" class="field" placeholder="예: A001"/></div><label class="field-label" for="exportWidth">이미지 너비 (px)</label><input id="exportWidth" class="field" type="number" min="320" max="2400" step="10" value="860"/><label class="field-label" for="quality">JPG 품질 <strong id="qualityVal">90</strong></label><input id="quality" type="range" min="60" max="100" value="90"/><label class="field-label" for="maxHeight">파일당 최대 높이 (px)</label><input id="maxHeight" class="field" type="number" min="1000" max="16000" value="10000"/><label class="field-label" for="blockGap">블록 간 여백 (px)</label><input id="blockGap" class="field" type="number" min="0" max="200" value="0"/>
+<label class="field-label" for="imageGap">이미지 기본 간격 (px)</label><input id="imageGap" class="field" type="number" min="0" max="300" value="12"/>
+<button id="applyImageGapAll" type="button" class="quick-btn image-gap-all">현재 탭 이미지 전체에 적용</button>
+<p class="small-help">기본 간격은 이미지 뒤에 적용됩니다. 각 이미지에서 다른 간격으로 변경할 수도 있습니다.</p></div></details>
+    </aside>
+  </main>
+  <main id="finalView" class="final-layout df96-final-compact hidden" aria-label="최종 상세페이지 모아보기">
+    <div class="final-grid">
+      <aside class="final-select panel" aria-label="포함할 콘텐츠 선택">
+        <div class="section-row"><h3>포함할 콘텐츠 선택</h3><small id="finalCount">0개 블록</small></div>
+        <p class="prop-note">탭·블록을 선택하여 통합 JPG로 출력합니다.</p>
+        <div id="finalSelections" class="final-selections"></div>
+        <div class="final-options"><strong>선택된 블록만 출력</strong><p>체크 해제된 탭/블록은 JPG 생성에서 제외합니다.</p></div>
+      </aside>
+      <section class="final-preview-panel" aria-label="통합 미리보기">
+        <div class="final-preview-header">
+          <div class="final-preview-title"><h2>최종 모아보기</h2><span id="finalPreviewStatus" class="subtle">준비 중</span></div>
+          <div class="final-zoom-controls" aria-label="통합 미리보기 확대 축소">
+            <button id="finalBackToTab" type="button" class="df75-final-back" title="모아보기 전에 작업하던 탭으로 돌아가기">↩ 작업탭</button>
+            <button id="finalZoomOut" type="button" aria-label="축소">−</button>
+            <input id="finalZoomSlider" aria-label="확대 축소 비율" type="range" min="10" max="100" step="5" value="65">
+            <button id="finalZoomIn" type="button" aria-label="확대">＋</button>
+            <output id="finalZoomValue" for="finalZoomSlider">65%</output>
+            <button id="finalZoomReset" type="button" title="원본 크기 100%">100%</button>
+            <button id="finalToggleInfo" type="button" title="탭 이름 안내 숨기기">가이드명 숨기기</button>
+          </div>
+          <div class="final-actions"><button class="btn muted" id="btnFinalRefresh" type="button" title="통합 미리보기 다시 불러오기">↻ 새로고침</button><button class="btn primary" id="btnFinalExport" type="button">⇩ JPG 저장</button></div>
+        </div>
+        <div id="finalPreview" class="final-preview-scroll"></div>
+      </section>
+    </div>
+  </main>
+  <main id="bulkView" class="bulk-layout hidden"><div class="bulk-main"><div class="bulk-hero"><span class="eyebrow">BULK AUTOMATION</span><h1>엑셀로 여러 상품의 상세페이지를 한 번에</h1><p>엑셀의 상품코드를 기준으로 이미지 파일을 매칭하고, 상품별 자유형 규격표를 생성해 JPG 또는 ZIP으로 저장합니다.</p></div>
+      <div class="bulk-grid"><div class="panel"><div class="panel-head"><span class="step">01</span><div><h3>규격 엑셀 등록</h3><p>.xls · .xlsx · .csv 지원</p></div></div><button class="dropzone" id="bulkExcelDrop"><span class="big-symbol">▤</span><strong>엑셀 파일 선택</strong><small id="bulkExcelName">클릭하여 등록 · 파일은 외부 전송되지 않습니다</small></button><div id="excelMapping" class="mapping-panel hidden"></div></div>
+      <div class="panel"><div class="panel-head"><span class="step">02</span><div><h3>상품 이미지 등록</h3><p>파일명에 상품코드 포함</p></div></div><button class="dropzone" id="bulkImagesDrop"><span class="big-symbol">▧</span><strong>여러 이미지 선택</strong><small id="bulkImageCount">예: A001_01.jpg, A001_02.jpg</small></button><div class="bulk-options"><label class="field-label">규격표 배치 위치</label><select id="bulkTablePosition" class="field"><option value="afterFirst">첫 이미지 다음</option><option value="first">맨 위</option><option value="last">맨 아래</option></select><label class="field-label">규격표 제목</label><input class="field" id="bulkTableTitle" value="제품 규격표"/></div></div></div>
+      <div class="panel result-panel"><div class="panel-head spread"><div class="head-inner"><span class="step">03</span><div><h3>자동 매칭 결과</h3><p>확인 후 선택 상품 또는 전체 상품 출력</p></div></div><div class="result-stats" id="bulkStats">엑셀을 등록해 주세요</div></div><div id="bulkTableArea" class="bulk-table-area"><div class="blank-bulk">엑셀 데이터와 상품 이미지를 등록하면 상품별 매칭 결과가 이곳에 나타납니다.</div></div></div>
+    </div><aside class="bulk-side panel"><h3>선택 상품 미리보기</h3><p id="bulkSelectedLabel" class="subtle">상품을 선택하면 출력 구성을 미리 볼 수 있습니다.</p><div class="bulk-preview" id="bulkPreview"><div class="blank-bulk">미리보기 없음</div></div><button class="btn primary fill" id="btnBulkDownload">일괄 JPG ZIP 저장</button><button class="btn muted fill" id="btnBulkSingle">선택 상품 JPG 저장</button><div class="hint">동일한 코드로 정확하게 매칭되는 이미지만 사용합니다. 이미지가 없는 상품은 자동 생성 대상에서 제외하고 별도로 표시합니다.</div></aside></main>
+  <footer class="footer df167-hidden-footer" hidden aria-hidden="true"></footer>
+</div>
+<div class="toast-stack" id="toastStack"></div>
+<div class="modal hidden" id="tableTemplateModal" role="dialog" aria-modal="true" aria-labelledby="tableTemplateTitle">
+  <div class="modal-inner table-template-modal-inner">
+    <div class="modal-head table-template-head">
+      <div><span class="eyebrow">TABLE STYLE LIBRARY</span><h2 id="tableTemplateTitle">어떤 표를 만드시겠어요?</h2><p>6가지 표를 실제 디자인으로 비교해 보세요. 원하는 표를 클릭하면 바로 생성됩니다.</p></div>
+      <button type="button" class="icon-btn table-template-close" id="closeTableTemplateModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body table-template-modal-body"><div id="tableTemplateGrid" class="table-template-grid" role="group" aria-label="표 스타일 선택"></div></div>
+    <div class="modal-foot table-template-foot"><p>선택 후에도 오른쪽 속성 편집 → <strong>표 디자인 선택</strong>에서 다른 스타일로 변경할 수 있습니다.</p><button class="btn muted" type="button" id="cancelTableTemplateModal">취소</button></div>
+  </div>
+</div>
+<div class="modal hidden" id="excelModal" role="dialog" aria-modal="true" aria-label="엑셀 데이터 확인"><div class="modal-inner"><div class="modal-head"><div><span class="eyebrow">EXCEL IMPORT</span><h2>선택한 표에 엑셀 데이터 적용</h2><p id="modalFileName">엑셀의 열 제목 행을 자동으로 인식합니다.</p></div><button class="icon-btn" id="closeExcelModal">✕</button></div><div class="modal-body"><div class="modal-row"><label>시트 선택 <select id="modalSheet" class="field"></select></label><p class="small-help" id="modalExcelHeaderInfo" aria-live="polite">열 제목 행을 자동으로 찾습니다.</p></div><div id="modalExcelPreview" class="excel-preview"></div><div class="modal-row"><label>상품코드 열 (선택) <select id="modalCodeColumn" class="field"></select></label><label>적용할 상품 <select id="modalProduct" class="field"></select></label></div><p class="helper">선택한 표의 <strong>열 제목과 데이터 행만 교체</strong>합니다. 표 디자인, 제목, 전체 글꼴과 셀 여백은 유지됩니다. 상품코드 열을 지정하면 선택 상품의 행만 가져옵니다.</p><p class="excel-update-target" id="modalExcelTarget">대상 표: 선택된 규격표</p></div><div class="modal-foot"><button class="btn muted" id="cancelExcel">취소</button><button class="btn primary" id="confirmExcel">이 표에 데이터 적용</button></div></div></div>
+<div class="modal hidden" id="galleryExcelModal" role="dialog" aria-modal="true" aria-label="사진 규격표 엑셀 가져오기"><div class="modal-inner gallery-excel-modal">
+<div class="modal-head"><div><span class="eyebrow">GALLERY EXCEL IMPORT</span><h2>엑셀을 사진+규격표에 적용</h2><p id="galleryExcelFilename">엑셀의 열 이름을 자동 분석합니다.</p></div><button class="icon-btn" id="galleryExcelClose" type="button">✕</button></div>
+<div class="modal-body"><div class="modal-row"><label>시트 선택 <select id="galleryExcelSheet" class="field"></select></label><div class="df78-auto-row"><strong>제목 행 · 자동 인식</strong><p id="galleryExcelAutoHeader">열 제목을 분석하고 있습니다.</p></div></div>
+<div class="df78-map-section"><strong>엑셀 열별 연결 설정 <small>A열 · B열 · C열 순서</small></strong><p class="small-help">열마다 용도를 선택하세요. 추천값은 자동으로 채워지며, 직접 바꿀 수 있습니다. 상품에 없는 항목은 「표시하지 않음」, 새로운 종류의 정보는 「직접 이름 지정」을 선택하면 됩니다.</p><div id="galleryExcelMapping" class="df78-gallery-mapping"></div></div>
+<div id="galleryExcelExtras" hidden></div>
+<div class="gallery-excel-preview-head"><strong>적용 순서 미리보기</strong><span id="galleryExcelCount">0개 항목</span></div><div id="galleryExcelPreview" class="excel-preview gallery-excel-preview"></div>
+<div class="prop-group"><label class="field-label">기존 사진+규격표 항목 처리</label><select id="galleryExcelMode" class="field"><option value="replace">기존 항목 교체 (권장: 엑셀 먼저 · 사진 나중)</option><option value="append">기존 항목 유지하고 아래에 추가</option></select><p class="small-help">기존 항목 교체 시 첨부된 사진도 사라집니다. 사진을 먼저 업로드했다면 아래에 추가를 선택하세요.</p></div>
+</div><div class="modal-foot"><button class="btn muted" id="galleryExcelCancel" type="button">취소</button><button class="btn primary" id="galleryExcelApply" type="button">✓ 엑셀 항목 적용</button></div></div></div>
+<input class="hidden" type="file" id="fileNoticeData" accept=".xls,.xlsx,.csv,.json"/>
+<input class="hidden" type="file" id="fileNoticeSets" accept=".xls,.xlsx,.csv"/>
+<input class="hidden" type="file" id="fileTextBackground" accept="image/png,image/jpeg,image/webp,image/gif"/><input class="hidden" type="file" id="fileGalleryExcel" accept=".xls,.xlsx,.csv"/><input class="hidden" type="file" id="fileGalleryBatch" accept="image/png,image/jpeg,image/webp,image/gif" multiple/><input class="hidden" type="file" id="fileGalleryImage" accept="image/png,image/jpeg,image/webp,image/gif"/><input class="hidden" type="file" id="fileImages" accept="image/png,image/jpeg,image/webp,image/gif" multiple/><input class="hidden" type="file" id="fileExcel" accept=".xls,.xlsx,.csv"/><input class="hidden" type="file" id="fileProject" accept=".json,.detailflow"/><input class="hidden" type="file" id="fileBulkExcel" accept=".xls,.xlsx,.csv"/><input class="hidden" type="file" id="fileBulkImages" accept="image/png,image/jpeg,image/webp,image/gif" multiple/>
+
+<script src="vendor/jszip.min.js"></script><script src="js/pc-fonts-data.js"></script><script src="js/font-library.js"></script><script src="vendor/xls-reader.js"></script><script src="js/notice-db.js"></script><script src="js/notice.js"></script><script src="js/notice-db-manager.js"></script><script src="js/df166-layout.js"></script><script src="js/df1612-edge-canvas.js"></script><script src="js/app.js"></script><script src="js/advanced-features.js"></script><script src="js/custom-stickers.js"></script><script src="js/text-tools.js"></script><script src="js/table-rich.js"></script><script src="js/gallery-rich.js"></script><script src="js/gallery-photo-crop.js"></script><script src="js/history.js"></script><script src="js/myshop-sample-images.js"></script><script src="js/myshop.js"></script><script src="js/myshop-newtab.js"></script><script src="js/hex-colors.js"></script><script src="js/design-canvas.js"></script><script src="js/block-background.js"></script><script src="js/table-merge.js"></script><script src="js/table-cell-images.js"></script><script src="js/df1614-table-crop.js"></script><script src="js/df1614-projects.js"></script><script src="js/df201-media.js"></script><script src="js/df201-templates.js"></script><script src="js/df200-upgrade.js"></script><script src="js/df201-table-preview.js"></script><script src="js/df201-gallery.js"></script><script src="js/df202-box-templates.js"></script><script src="js/df203-block-templates.js"></script><script src="js/df202-template-hub.js"></script>
+</div>
+</body>
+</html>

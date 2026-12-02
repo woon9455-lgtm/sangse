@@ -1,0 +1,12 @@
+/* v1.6.5.90: table range merge controls and reliably aligned editor overlay */
+.df-table-editor-stage{transform-origin:0 0!important}
+.df90-merge-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:9px 10px;margin:9px 0;background:#edf7ff;border:1px solid #c5e2f5;border-radius:9px;color:#27577a;font-size:11px}
+.df90-merge-bar strong{font-size:12px;white-space:nowrap}
+.df90-merge-selection{padding:4px 7px;background:#fff;border-radius:5px;border:1px solid #d3e4ef;font-weight:700;white-space:nowrap}
+.df90-merge-bar button{padding:7px 9px;border:1px solid #81b4dd;border-radius:6px;background:white;color:#1a658e;font-weight:800;cursor:pointer}
+.df90-merge-bar button:hover{background:#d8eeff}
+.df90-merge-bar button:disabled{opacity:.45;cursor:not-allowed}
+.df90-merge-bar small{flex-basis:100%;color:#627a91;line-height:1.5}
+.edit-table .df90-cell-selected{background:#d1ecff!important;outline:2px solid #4e9dd6;outline-offset:-2px}
+.edit-table .df90-merged-cell{background:#f2f9ff;vertical-align:middle;min-width:110px}
+.edit-table .df90-merged-cell input{width:100%;min-width:80px;box-sizing:border-box}

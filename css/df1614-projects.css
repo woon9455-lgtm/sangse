@@ -1,0 +1,20 @@
+/* Compact project navigation; does not widen the left pane. */
+.df1614-projects{border:1px solid #d4e5f0;background:#f9fcff;border-radius:9px;padding:9px;margin:1px 0 11px;min-width:0;display:grid;gap:7px}
+.df1614-project-title{display:flex;justify-content:space-between;gap:4px;align-items:center;color:#244765;font-size:12px}
+.df1614-project-title small{color:#91a3b4;font-size:9px}
+.df1614-project-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+.df1614-project-actions button{border-radius:6px;border:1px solid #b9d5ea;min-width:0;padding:7px 2px;color:#226096;font-size:10px;font-weight:700;background:white;cursor:pointer}
+.df1614-project-actions button:first-child{background:#e5f2ff}
+.df1614-project-list{max-height:185px;overflow-y:auto;min-width:0;display:grid;gap:5px}
+.df1614-project{border-radius:6px;border:1px solid #e3edf4;background:white;overflow:hidden;min-width:0}
+.df1614-project.is-active{border-color:#6cacdd;background:#f1f8ff}
+.df1614-folder-head{display:flex;align-items:center;gap:2px;padding:3px;min-width:0}
+.df1614-folder-open{flex:1;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-align:left;background:none;border:0;font-weight:700;color:#355670;font-size:11px;padding:3px;cursor:pointer}
+.df1614-count{font-size:10px;color:#7894ab;padding:0 3px}
+.df1614-mini,.df1614-folder-toggle{flex:none;font-size:12px;border:0;background:transparent;color:#66869d;cursor:pointer;padding:2px 3px}
+.df1614-folder-tabs{display:grid;gap:1px;padding:2px 6px 7px 17px;max-height:160px;overflow-y:auto}
+.df1614-tab-node{display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 5px;border:0;background:transparent;border-radius:4px;color:#637c92;font-size:11px;cursor:pointer}
+.df1614-tab-node.current{background:#d6ebff;color:#125c95;font-weight:700}
+.df1614-empty,.df1614-empty-tabs,.df1614-project-note{font-size:9px;line-height:1.4;margin:1px 0;color:#7b91a5}
+
+#welcomeScreen > #df1614Projects{width:min(390px,90vw);max-width:100%;margin:12px auto;text-align:left}

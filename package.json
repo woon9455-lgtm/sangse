@@ -1,0 +1,23 @@
+{
+  "name": "sangse",
+  "version": "2.2.0",
+  "private": true,
+  "description": "DetailFlow — on the palette 상세페이지 매니저 (브라우저에서 동작하는 오프라인 상세페이지 편집기)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && wrangler pages dev dist --port 8788",
+    "deploy": "npm run check && npm run build && wrangler pages deploy dist --project-name sangse --branch main --commit-dirty=true",
+    "deploy:preview": "npm run build && wrangler pages deploy dist --project-name sangse --branch preview --commit-dirty=true",
+    "cf:login": "wrangler login",
+    "cf:whoami": "wrangler whoami"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Cloudflare Pages 설정 — https://sangse-9d7.pages.dev
+name = "sangse"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

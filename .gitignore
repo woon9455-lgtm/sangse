@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+assets/.claude/
+
+# 실제 거래처/상품 목록 데이터는 공개 저장소에 올리지 않습니다
+samples/작가센터_*
