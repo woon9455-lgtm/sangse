@@ -108,3 +108,11 @@ body.df202-lock{overflow:hidden}
 .df202-see-all:hover{text-decoration:underline}
 .df202-kind{position:absolute;left:10px;top:10px;z-index:2;padding:4px 9px;border-radius:999px;background:#1b2430;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
 .df202-card.is-block .df202-thumb{background-color:#f4f5f7}
+
+/* v2.2.1 — 블록 템플릿은 실제 비율 그대로 멈춘 이미지 (세로 스크롤 애니메이션은 상세페이지 통 템플릿만) */
+.df202-card.is-block .df202-thumb{background-size:contain;background-position:center center;background-color:#f4f5f7;transition:box-shadow .2s,border-color .2s}
+.df202-card.is-block:hover .df202-thumb,.df202-card.is-block:focus-visible .df202-thumb{background-position:center center}
+.df202-row.is-block{display:flex;align-items:flex-start;grid-auto-flow:unset}
+.df202-row.is-block .df202-card{flex:0 0 auto;width:var(--df202-card-w,220px)}
+.df202-row.is-block .df202-thumb{aspect-ratio:auto;height:300px}
+.df202-row.is-block .df202-meta p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

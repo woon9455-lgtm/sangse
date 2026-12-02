@@ -2,7 +2,7 @@
    첫 화면(작업 탭이 없을 때)에는 페이지 안에, 상단 [템플릿 찾기] 버튼에서는 전체 화면 창으로 열립니다. */
 (()=>{
 'use strict';
-const VERSION='v2.2.0';
+const VERSION='v2.2.1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\s·\-_/()]/g,'');
@@ -49,7 +49,7 @@ function renderTemplate(t){
   const H=canvases.reduce((s,c)=>s+c.height,0)||1;
   const full=document.createElement('canvas');full.width=W;full.height=H;const ctx=full.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
   let y=0;for(const c of canvases){ctx.drawImage(c,0,y);y+=c.height}
-  const TW=300,thumb=document.createElement('canvas');thumb.width=TW;thumb.height=Math.round(H*TW/W);
+  const TW=isBlock(t)?640:300,thumb=document.createElement('canvas');thumb.width=TW;thumb.height=Math.round(H*TW/W);
   const tctx=thumb.getContext('2d');tctx.imageSmoothingQuality='high';tctx.drawImage(full,0,0,thumb.width,thumb.height);
   const toUrl=(cv,q)=>new Promise(res=>cv.toBlob(b=>res(b?URL.createObjectURL(b):cv.toDataURL('image/jpeg',q)),'image/jpeg',q));
   return {thumb:await toUrl(thumb,.86),full:await toUrl(full,.88),height:H,blocks:blocks.filter(b=>b.type!=='spacer').map(b=>b.name||(b.type==='table'?'표':b.type)),count:blocks.filter(b=>b.type!=='spacer').length};
@@ -190,7 +190,11 @@ async function paintThumb(card){
  const t=templates.find(x=>x.id===card.dataset.id);if(!t)return;
  try{const r=await renderTemplate(t);const th=card.querySelector('.df202-thumb');th.style.backgroundImage=`url("${r.thumb}")`;th.classList.remove('is-loading');
   th.style.setProperty('--df202-dur',`${Math.min(9,Math.max(3,r.height/1500))}s`);
-  card.querySelector('.df202-len').textContent=`세로 ${r.height.toLocaleString('ko-KR')}px`;}
+  if(isBlock(t)){const ar=860/r.height;
+   if(card.closest('.df202-row.is-block'))card.style.setProperty('--df202-card-w',Math.round(Math.min(780,Math.max(180,300*ar)))+'px');
+   else th.style.aspectRatio=String(Math.min(2.2,Math.max(.75,ar)));
+   card.querySelector('.df202-len').textContent=`860 × ${r.height.toLocaleString('ko-KR')}`;}
+  else card.querySelector('.df202-len').textContent=`세로 ${r.height.toLocaleString('ko-KR')}px`;}
  catch(e){console.warn(e)}
 }
 
